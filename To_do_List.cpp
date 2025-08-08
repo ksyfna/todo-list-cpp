@@ -1,13 +1,39 @@
 #include <iostream>
 #include <vector>
 #include <string>
+#include <fstream>
 
 using namespace std;
 
+vector<string> tasks;
+
+//Load task from file
+void loadTaskFromFile() {
+    fstream file("tasks.txt");
+    string line;
+    while (getline (file, line)) {
+        if (!line.empty()) {
+            tasks.push_back(line);
+        }
+    }
+    file.close();
+}
+
+//Save tasks to file
+void saveTasksToFile() {
+    ofstream file("tasks.txt");
+    for (const string& task : tasks ) {
+        file << task << endl;
+    }
+    file.close();
+}
+
 int main()
 {
-    vector<string> tasks;
     int choice;
+
+    //Load saved tasks at start
+    loadTaskFromFile();
 
     while (true)
     {
@@ -24,7 +50,7 @@ int main()
         if (choice == 1)
         {
             string task;
-            cout << "Enter your task: ";
+            cout << "\nEnter your task: ";
             getline(cin, task);
             tasks.push_back(task);
             cout << "Task added!" << endl;
@@ -34,13 +60,14 @@ int main()
         {
             cout << "\nYour Task:" << endl;
             for (int i = 0; i < tasks.size(); i++)
-            {
-                cout << i++ << ". " << tasks[i] << endl;
-            }
+                {
+                    cout << i+1 << ". " << tasks[i] << endl;
+                }
         }
 
         else if (choice == 3)
         {
+            saveTasksToFile();
             cout << "Exiting the program. Goodbye!" << endl;
             break;
         }
